@@ -12,3 +12,5 @@
 ## Lista de Classes
 
 <img width="633" height="664" alt="image" src="https://github.com/user-attachments/assets/fb831f7e-4e07-4de8-870f-a56304193c59" />
+
+- Classes Recomendacao e Termo de Compromisso foram adicionadas
