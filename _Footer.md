@@ -12,10 +12,3 @@
 ## Lista de Classes
 
 <img width="633" height="664" alt="image" src="https://github.com/user-attachments/assets/fb831f7e-4e07-4de8-870f-a56304193c59" />
-
-## Diagrama de Classes
-- recomendo que visualize a imagem em uma nova aba para melhor experiencia
-
-<img width="1600" height="1124" alt="image" src="https://github.com/user-attachments/assets/a438e9a3-4835-4be0-bea9-e51b98519d20" />
-
-### Link para o diagrama no excalidraw: https://excalidraw.com/#json=CSzFgnsFtkK5sqV7ROuCZ,IZ1t1VPR8anTyH8PhFi0Lw
