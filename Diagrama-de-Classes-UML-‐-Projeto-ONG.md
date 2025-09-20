@@ -1,5 +1,4 @@
 ```mermaid
-```mermaid
 classDiagram
 
 class Candidato {
@@ -47,8 +46,8 @@ class Afiliacao {
 }
 
 class Perfil {
-    - List<String> habilidades
-    - List<String> interesses
+    - List~String~ habilidades
+    - List~String~ interesses
 }
 
 class Certidao {
@@ -111,18 +110,16 @@ Candidato <|-- Voluntario
 Candidato <|-- ONG
 Voluntario <|-- VoluntarioPF
 Voluntario <|-- VoluntarioPJ
-Candidato --> Afiliacao : "1"
-Candidato --> Perfil : "1"
-Candidato --> TermoCompromisso : "1"
-Candidato --> EmailValidacao : "1"
-Candidato --> ContaAcesso : "1"
-VoluntarioPJ --> Certidao : "*"
-ONG --> Certidao : "*"
-Representante --> Afiliacao : "*"
-Representante --> Recomendacao : "*"
-Recomendacao --> Campanha : "*"
-Recomendacao --> ONG : "*"
-Afiliacao --> Notificacao : "*"
-
-
+Candidato "1" -- "1" Afiliacao
+Candidato "1" -- "1" Perfil
+Candidato "1" -- "1" TermoCompromisso
+Candidato "1" -- "1" EmailValidacao
+Candidato "1" -- "1" ContaAcesso
+VoluntarioPJ "1" -- "*" Certidao
+ONG "1" -- "*" Certidao
+Representante "1" -- "*" Afiliacao
+Representante "1" -- "*" Recomendacao
+Recomendacao "1" -- "*" Campanha
+Recomendacao "1" -- "*" ONG
+Afiliacao "1" -- "*" Notificacao
 ```
