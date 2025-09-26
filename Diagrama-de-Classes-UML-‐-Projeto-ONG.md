@@ -13,11 +13,6 @@ class Candidato {
     - String profissao
     - String situacao
     - LocalDateTime dataSolicitacao
-    + solicitarAfiliacao()
-    + preencherDadosIdentificacao()
-    + preencherPerfil()
-    + aceitarTermo()
-    + validarEmail()
 }
 
 class Voluntario {
@@ -41,8 +36,7 @@ class Afiliacao {
     - String status
     - LocalDateTime dataAprovacao
     - String motivoRejeicao
-    + aprovar()
-    + rejeitar()
+
 }
 
 class Perfil {
@@ -66,25 +60,21 @@ class EmailValidacao {
     - LocalDateTime dataEnvio
     - LocalDateTime validoAte
     - boolean utilizado
-    + enviarEmail()
-    + validar()
+ 
 }
 
 class ContaAcesso {
     - String login
     - String senha
     - LocalDateTime dataCriacao
-    + gerarLogin()
-    + gerarSenha()
+
 }
 
 class Representante {
     - String nome
     - String email
     - String id
-    + aprovarAfiliacao()
-    + rejeitarAfiliacao()
-    + recomendarONG()
+
 }
 
 class Campanha {
@@ -99,7 +89,7 @@ class Notificacao {
     - String assunto
     - String mensagem
     - LocalDateTime dataEnvio
-    + enviar()
+
 }
 
 class Recomendacao {
