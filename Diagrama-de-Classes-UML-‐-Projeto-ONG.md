@@ -100,16 +100,16 @@ Candidato <|-- Voluntario
 Candidato <|-- ONG
 Voluntario <|-- VoluntarioPF
 Voluntario <|-- VoluntarioPJ
-Candidato "1" -- "1" Afiliacao
-Candidato "1" -- "1" Perfil
-Candidato "1" -- "1" TermoCompromisso
-Candidato "1" -- "1" EmailValidacao
-Candidato "1" -- "1" ContaAcesso
-VoluntarioPJ "1" -- "*" Certidao
-ONG "1" -- "*" Certidao
-Representante "1" -- "*" Afiliacao
-Representante "1" -- "*" Recomendacao
-Recomendacao "1" -- "*" Campanha
-Recomendacao "1" -- "*" ONG
-Afiliacao "1" -- "*" Notificacao
-```
+Candidato "1" -- "1" Afiliacao : possui
+Candidato "1" -- "1" Perfil : tem
+Candidato "1" -- "1" TermoCompromisso : aceita
+Candidato "1" -- "1" EmailValidacao : valida
+Candidato "1" -- "1" ContaAcesso : autentica
+VoluntarioPJ "1" -- "*" Certidao : apresenta
+ONG "1" -- "*" Certidao : fornece
+Representante "1" -- "*" Afiliacao : aprova
+Representante "1" -- "*" Recomendacao : emite
+Recomendacao "1" -- "*" Campanha : recomenda
+Recomendacao "1" -- "*" ONG : sugere
+Afiliacao "1" -- "*" Notificacao : gera
+``` 
