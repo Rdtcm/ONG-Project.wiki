@@ -1,0 +1,1 @@
+## Essa pagina contem os diagramas de sequencia e de classes para os casos de uso `Solicita Afiliação` e `Aprova Afiliação` feito por: Ryan Ledo
