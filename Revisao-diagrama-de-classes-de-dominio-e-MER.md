@@ -16,51 +16,78 @@ Esta revisão consolida o Diagrama de Classes de Domínio com foco na **Persist�
 
 ```mermaid
 classDiagram
+    direction TB
+    
+    %% ========= SUPERCLASSE PESSOA =========
     class Pessoa {
         <<Abstract>>
         - Long id
-        - String email
         - String nome
-        - String situacao
+        - String email
         - LocalDateTime dataCadastro
+        - String status
     }
 
-    class Candidato {
-        - String cpfOuCnpj
+    %% ========= CLASSES CONCRETAS =========
+    class VoluntarioPF {
+        - String cpf
         - String sexo
         - LocalDate dataNascimento
         - String nacionalidade
         - String enderecoResidencial
-        - String enderecoComercial
         - String profissao
-    }
-
-    class Voluntario {
-        - String tipoVoluntario
-    }
-
-    class VoluntarioPF {
         - Integer score
     }
 
     class VoluntarioPJ {
+        - String cnpj
+        - String razaoSocial
+        - String enderecoComercial
         - String representanteLegal
     }
 
     class ONG {
         - String cnpj
+        - String razaoSocial
         - String missao
+        - String enderecoComercial
         - String areaAtuacao
     }
 
+    %% ========= CLASSES DE PROCESSO E ESTADO =========
     class Afiliacao {
         - Long id
-        - String status
         - LocalDateTime dataSolicitacao
         - LocalDateTime dataAprovacao
+        - String status
         - String motivoRejeicao
     }
 
+    class TermoCompromisso {
+        - Long id
+        - String versao
+        - String conteudo
+        - LocalDateTime dataAceite
+        - Boolean aceito
+    }
+
+    class EmailValidacao {
+        - Long id
+        - String token
+        - LocalDateTime dataEnvio
+        - LocalDateTime dataExpiracao
+        - Boolean utilizado
+    }
+
+    class ContaAcesso {
+        - Long id
+        - String login
+        - String senhaHash
+        - LocalDateTime dataCriacao
+        - Boolean ativo
+    }
+
+    %% ========= CLASSES DE PERFIL E CARACTERÍSTICAS =========
     class Perfil {
         - Long id
         - String tipoPerfil
@@ -78,6 +105,7 @@ classDiagram
         - String area
     }
 
+    %% ========= CLASSES DE DOCUMENTOS E VALIDAÇÕES =========
     class Certidao {
         - Long id
         - String tipo
@@ -88,20 +116,12 @@ classDiagram
         - Boolean valido
     }
 
-    class TermoCompromisso {
+    %% ========= CLASSES OPERACIONAIS =========
+    class RepresentanteRede {
         - Long id
-        - String versao
-        - String conteudo
-        - LocalDateTime dataAceite
-        - Boolean aceito
-    }
-
-    class ContaAcesso {
-        - Long id
-        - String login
-        - String senhaHash
-        - LocalDateTime dataCriacao
-        - Boolean ativo
+        - String nome
+        - String email
+        - String matricula
     }
 
     class Campanha {
@@ -119,28 +139,37 @@ classDiagram
         - Integer compatibilidade
     }
 
-    %% RELACIONAMENTOS DE HERANÇA
-    Pessoa <|-- Candidato
-    Candidato <|-- Voluntario
-    Candidato <|-- ONG
-    Voluntario <|-- VoluntarioPF
-    Voluntario <|-- VoluntarioPJ
+    %% ===== HERANÇA =====
+    Pessoa <|-- VoluntarioPF
+    Pessoa <|-- VoluntarioPJ
+    Pessoa <|-- ONG
 
-    %% RELACIONAMENTOS DE COMPOSIÇÃO/ASSOCIAÇÃO
-    Candidato "1" -- "1" Afiliacao : possui
-    Candidato "1" -- "1" Perfil : tem
-    Candidato "1" -- "1" TermoCompromisso : aceita
-    Candidato "1" -- "1" ContaAcesso : acessa
-    
-    VoluntarioPJ "1" -- "*" Certidao : apresenta
-    ONG "1" -- "*" Certidao : fornece
-    ONG "1" -- "*" Campanha : possui
-    
+    %% ===== ASSOCIAÇÕES PRINCIPAIS =====
+    Pessoa "1" -- "1" Afiliacao : possui
+    Pessoa "1" -- "1" Perfil : tem
+    Pessoa "1" -- "1" TermoCompromisso : aceita
+    Pessoa "1" -- "*" EmailValidacao : valida
+    Pessoa "0..1" -- "0..1" ContaAcesso : acessa
+
+    %% ===== ASSOCIAÇÕES DE PERFIL =====
     Perfil "1" -- "*" Habilidade : contém
     Perfil "1" -- "*" Interesse : contém
-    
+
+    %% ===== ASSOCIAÇÕES DE ONG =====
+    ONG "1" -- "*" Certidao : fornece
+    ONG "1" -- "*" Campanha : possui
+
+    %% ===== ASSOCIAÇÕES DE VOLUNTÁRIO PJ =====
+    VoluntarioPJ "1" -- "*" Certidao : apresenta
+
+    %% ===== ASSOCIAÇÕES DE APROVAÇÃO =====
+    RepresentanteRede "1" -- "*" Afiliacao : aprova
+    RepresentanteRede "1" -- "*" Recomendacao : faz
+
+    %% ===== ASSOCIAÇÕES DE RECOMENDAÇÃO =====
     Recomendacao "1" -- "*" Campanha : inclui
     Recomendacao "1" -- "*" ONG : indica
+    Recomendacao "1" -- "1" Pessoa : para
 ```
 
 # :mag_right: Modelo Entidade-Relacionamento MER
