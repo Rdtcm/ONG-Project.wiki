@@ -1,3 +1,8 @@
+# 🎯 Foco da Entrega
+
+Nesta entrega o foco foi desenvolver o diagrama de classes de projeto e o diagrama de sequencia para os casos de uso UC002 - Solicita Afiliação e UC003 - Aprova Afiliação
+
+
 ## 📘 OBSERVAÇÕES DE DESIGN:
 - Autor: Ryan Ledo
 - Curso: Ciência da Computação
