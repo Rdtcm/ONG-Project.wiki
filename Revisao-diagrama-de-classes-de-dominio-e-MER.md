@@ -12,6 +12,11 @@ Esta revisão consolida o Diagrama de Classes de Domínio com foco na **Persist�
 
 1.  **Introdução da Superclasse `Pessoa`:** Aplica o princípio da **Abstração** e **Herança** do paradigma Orientado a Objetos (OO). Isso facilita o mapeamento para o Modelo Entidade-Relacionamento.
 2.  **Normalização de Habilidades e Interesses:** Os atributos multivalorados (Listas) foram substituídos por entidades (`Habilidade` e `Interesse`) com associações **N:M** com a classe `Perfil`. Essa normalização é essencial para evitar anomalias de persistência em um banco Relacional.
+```mermaid
+classDiagram
+    Perfil "1" -- "*" Habilidade
+    Perfil "1" -- "*" Interesse
+```
 3.  **Definição Explícita de Chaves Primárias (`id`) e Tipos:** A inclusão de `- Long id` em todas as entidades garante a identificação única e o mapeamento direto para Chaves Primárias (PK). Todos os atributos tiveram seus tipos de dados revisados para maior precisão.
 
 ```mermaid
