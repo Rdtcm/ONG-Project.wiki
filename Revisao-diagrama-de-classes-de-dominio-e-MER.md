@@ -17,6 +17,8 @@ classDiagram
     Perfil "1" -- "*" Habilidade
     Perfil "1" -- "*" Interesse
 ```
+- Modelo atual
+
 3.  **Definição Explícita de Chaves Primárias (`id`) e Tipos:** A inclusão de `- Long id` em todas as entidades garante a identificação única e o mapeamento direto para Chaves Primárias (PK). Todos os atributos tiveram seus tipos de dados revisados para maior precisão.
 
 ```mermaid
