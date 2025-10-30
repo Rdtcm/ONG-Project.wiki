@@ -181,5 +181,17 @@ classDiagram
 
 # :mag_right: Modelo Entidade-Relacionamento MER
 
+PDF abaixo do modelo conceitual:
+[brModelopdf.pdf](https://github.com/user-attachments/files/23224181/brModelopdf.pdf)
+
+PDF abaixo do modelo lógico:
+[modelológico.pdf](https://github.com/user-attachments/files/23224322/modelologico.pdf)
+
+script gerado com base no modelo lógico:
+[scriptMER.txt](https://github.com/user-attachments/files/23224347/scriptMER.txt)
+
+link para o vídeo: https://youtu.be/ZAg9NlSHBWs?si=PPoiBPyZS_oCkbss
+
+
 
 
