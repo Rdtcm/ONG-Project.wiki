@@ -181,16 +181,17 @@ classDiagram
 
 # :mag_right: Modelo Entidade-Relacionamento MER
 
-PDF abaixo do modelo conceitual:
+1. **PDF abaixo do modelo conceitual:**
 [brModelopdf.pdf](https://github.com/user-attachments/files/23224181/brModelopdf.pdf)
 
-PDF abaixo do modelo lógico:
+2. **PDF abaixo do modelo lógico:**
 [modelológico.pdf](https://github.com/user-attachments/files/23224322/modelologico.pdf)
 
-script gerado com base no modelo lógico:
-[scriptMER.txt](https://github.com/user-attachments/files/23224347/scriptMER.txt)
+3. **Script gerado com base no modelo lógico:**
+[BANCO DE DADOS REDE MAIS SOCIAL.txt](https://github.com/user-attachments/files/23435227/BANCO.DE.DADOS.REDE.MAIS.SOCIAL.txt)
 
-link para o vídeo: https://youtu.be/ZAg9NlSHBWs?si=PPoiBPyZS_oCkbss
+4. **Link para o vídeo:**
+https://youtu.be/ZAg9NlSHBWs?si=PPoiBPyZS_oCkbss
 
 
 
