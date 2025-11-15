@@ -419,7 +419,7 @@ classDiagram
     Afiliacao "1" -- "*" Notificacao : gera
 
     %% RELACIONAMENTO INTERFACE → CONTROLLER
-    InterfaceSistema ..> ControllerAfiliação : usa
+    InterfaceSistema ..> ControllerAfiliacao : usa
 ```
 
 #### diagrama de sequencia
