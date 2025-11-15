@@ -120,7 +120,7 @@ classDiagram
     }
 
     %% Classes de controller abstraida para UC002
-    abstract class Controller {
+    class Controller {
         + aprovar(idCandidato)
         + reprovar(idCandidato, motivo)
         + registrarAceite(idCandidato, boolean)
