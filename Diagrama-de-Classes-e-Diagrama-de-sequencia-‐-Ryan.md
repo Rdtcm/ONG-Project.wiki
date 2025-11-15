@@ -174,7 +174,13 @@ classDiagram
 sequenceDiagram
     actor V as Voluntário
     participant UI as InterfaceSistema
-    participant C as ControllerAfiliação
+    participant C as ControllerAfiliacao
+    participant Clist as ListaCandidatos
+    participant VA as Validacao
+    participant T as Termo
+    participant E as Email
+    participant A as Afiliacao
+     
 
     Note over V, C: Fluxo Principal - Solicitação de Afiliação
 
@@ -183,6 +189,9 @@ sequenceDiagram
 
     V->>UI: informarEmailCPF(email, cpfOuCnpj)
     UI->>C: buscarPorEmailCPF(email, cpfOuCnpj)
+    C->>Clist: consultar(email, cpfOuCnpj)
+    Clist-->>C: candidato ou null
+
     alt Email/CPF já existe
         C-->>UI: Candidato existente
         UI-->>V: exibirMensagemErro("Já existe cadastro")
@@ -193,72 +202,88 @@ sequenceDiagram
 
     V->>UI: preencherFormularioIdentificacao(dados)
     UI->>C: validarFormularioIdentificacao(dados)
+    C->>VA: validarDados(dados)
+    VA-->>C: válido ou erros
+
     alt Dados inválidos
-        C-->>UI: false com erros
+        C-->>UI: erros
         UI-->>V: exibirErrosFormulario(erros)
     else Dados válidos
-        C-->>UI: true
+        C-->>UI: ok
         UI->>C: criarCandidato(dados)
-        C-->>UI: confirmação
+        C->>Clist: salvarCandidato(dados)
+        Clist-->>C: confirmação
 
-        %% FLUXO ALTERNATIVO - Candidato é CNPJ
         alt Candidato é CNPJ
             UI-->>V: exibirTelaCertidoesRepresentante()
             V->>UI: anexarCertidoes(certidoes)
             V->>UI: preencherDadosRepresentante(dadosRepresentante)
             UI->>C: validarCertidoes(certidoes)
+            C->>VA: validarCertidoes(certidoes)
+            VA-->>C: ok
+
             UI->>C: validarDadosRepresentante(dadosRepresentante)
-            C-->>UI: true
-            UI->>C: atualizarCandidatoComCertidoes(certidoes, dadosRepresentante)
-            C-->>UI: confirmação
+            C->>VA: validarDados(dadosRepresentante)
+            VA-->>C: ok
+
+            UI->>C: atualizarCandidatoComCertidoes(...)
+            C->>Clist: atualizarCandidato(...)
+            Clist-->>C: confirmação
         end
         
         UI-->>V: exibirFormularioPerfil()
     end
 
     V->>UI: preencherFormularioPerfil(habilidades, interesses)
-    UI->>C: validarFormularioPerfil(dados)
+    UI->>C: validarFormularioPerfil(dadosPerfil)
+    C->>VA: validarDados(dadosPerfil)
+    VA-->>C: válido ou erros
+
     alt Dados inválidos
-        C-->>UI: false com erros
+        C-->>UI: erros
         UI-->>V: exibirErrosFormulario(erros)
     else Dados válidos
-        C-->>UI: true
+        C-->>UI: ok
         UI->>C: atualizarCandidato(perfil)
-        C-->>UI: confirmação
+        C->>Clist: atualizarCandidato(perfil)
+        Clist-->>C: confirmação
+
         UI->>C: obterTermoCompromisso()
-        C-->>UI: TermoCompromisso
+        C->>T: carregarTermo()
+        T-->>C: termo
+        C-->>UI: termo
         UI-->>V: exibirTermoCompromisso(termo)
     end
 
-    %% FLUXO ALTERNATIVO - Não Aceita o Termo
     alt Aceita Termo
         V->>UI: aceitarTermoCompromisso()
-        UI->>C: registrarAceite(idCandidato, true)
-        C-->>UI: confirmação
-        
-        UI->>C: atualizarStatus(idCandidato, "Aguardando Validação")
-        C-->>UI: confirmação
-        
+        UI->>C: registrarAceite(true)
+        C->>Clist: atualizarStatus("Aguardando Validação")
+        Clist-->>C: ok
+
         UI->>C: enviarEmailValidacao(email)
-        C->>C: gerarTokenValidacao()
-        C-->>UI: confirmação
-        
+        C->>E: gerarTokenValidacao()
+        E-->>C: token
+        C->>E: enviarEmail(token)
+        E-->>C: ok
+
         UI-->>V: exibirMensagemValidacaoEmail()
 
         Note over V, C: Fluxo de Validação de Email
         V->>C: clicarLinkValidacao(token)
-        C->>C: validarToken(token)
-        C-->>C: token válido
-        C->>C: atualizarStatus(idCandidato, "Aguardando Aprovação")
-        C-->>V: exibirMensagemSucessoValidacao()
+        C->>E: validarToken(token)
+        E-->>C: válido
 
+        C->>Clist: atualizarStatus("Aguardando Aprovação")
+        Clist-->>C: confirmação
+
+        C-->>V: exibirMensagemSucessoValidacao()
     else Não Aceita Termo
         V->>UI: rejeitarTermoCompromisso()
-        UI->>C: registrarAceite(idCandidato, false)
-        C-->>UI: confirmação
-        
-        UI->>C: atualizarStatus(idCandidato, "Bloqueado")
-        C-->>UI: confirmação
+        UI->>C: registrarAceite(false)
+
+        C->>Clist: atualizarStatus("Bloqueado")
+        Clist-->>C: ok
         
         UI-->>V: exibirMensagemEncerramentoProcesso()
         UI-->>V: exibirTelaInicial()
