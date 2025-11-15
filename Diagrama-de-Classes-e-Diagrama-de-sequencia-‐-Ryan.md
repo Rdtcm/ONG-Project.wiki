@@ -120,7 +120,7 @@ classDiagram
     }
 
     %% Classes de Serviço para UC002
-    class ControllerAfiliação {
+    class ControllerAfiliacao {
         + verificarEmailCPF(String email, String cpfOuCnpj) Candidato
         + processarFormularioIdentificacao(FormularioIdentificacao form) Candidato
         + processarFormularioPerfil(FormularioPerfil form) Perfil
@@ -362,7 +362,7 @@ classDiagram
         - LocalDateTime dataRecomendacao
     }
 
-   class ControllerAfiliação {
+   class ControllerAfiliacao {
         + findCandidatosByStatus(String status) List~Candidato~
         + getCandidatoCompleto(Long id) Candidato
         + getCandidato(Long id) Candidato
