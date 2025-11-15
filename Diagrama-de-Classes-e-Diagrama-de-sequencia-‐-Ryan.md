@@ -120,7 +120,7 @@ classDiagram
     }
 
     %% Classes de controller abstraida para UC002
-    class Controller {
+    class ControllerAfiliacao {
         + aprovar(idCandidato)
         + reprovar(idCandidato, motivo)
         + registrarAceite(idCandidato, boolean)
@@ -157,11 +157,11 @@ classDiagram
     
     %% Relacionamentos com controller
     InterfaceSistema ..> ControllerAfiliacao : usa
-    ControllerAfiliação ..> Candidato : gerencia
-    ControllerAfiliação ..> Perfil : atualiza
-    ControllerAfiliação ..> Afiliacao : atualiza status
-    ControllerAfiliação ..> TermoCompromisso : carrega
-    ControllerAfiliação ..> EmailValidacao : valida
+    ControllerAfiliacao ..> Candidato : gerencia
+    ControllerAfiliacao ..> Perfil : atualiza
+    ControllerAfiliacao ..> Afiliacao : atualiza status
+    ControllerAfiliacao ..> TermoCompromisso : carrega
+    ControllerAfiliacao ..> EmailValidacao : valida
 ```
 
 
@@ -388,7 +388,7 @@ classDiagram
         - LocalDateTime dataRecomendacao
     }
 
-   abstract class Controller {
+   class ControllerAfiliacao {
         + aprovar(idCandidato)
         + reprovar(idCandidato, motivo)
         + registrarAceite(idCandidato, boolean)
