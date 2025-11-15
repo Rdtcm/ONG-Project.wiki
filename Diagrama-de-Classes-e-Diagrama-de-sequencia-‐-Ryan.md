@@ -119,15 +119,12 @@ classDiagram
         + validarDados() boolean
     }
 
-    %% Classes de Serviço para UC002
-    class ControllerAfiliacao {
-        + verificarEmailCPF(String email, String cpfOuCnpj) Candidato
-        + processarFormularioIdentificacao(FormularioIdentificacao form) Candidato
-        + processarFormularioPerfil(FormularioPerfil form) Perfil
-        + obterTermoCompromisso() TermoCompromisso
-        + registrarAceite(Long idCandidato, boolean aceite) boolean
-        + validarEmail(String token) boolean
-        + atualizarStatus(Long idCandidato, String status) boolean
+    %% Classes de controller abstraida para UC002
+    abstract class Controller {
+        + aprovar(idCandidato)
+        + reprovar(idCandidato, motivo)
+        + registrarAceite(idCandidato, boolean)
+        + getCandidato(idCandidato)
     }
 
 
@@ -391,30 +388,11 @@ classDiagram
         - LocalDateTime dataRecomendacao
     }
 
-   class ControllerAfiliacao {
-        + findCandidatosByStatus(String status) List~Candidato~
-        + getCandidatoCompleto(Long id) Candidato
-        + getCandidato(Long id) Candidato
-        
-        + getAfiliacao(Long idCandidato) Afiliacao
-        + aprovarAfiliacao(Long idCandidato)
-        + reprovarAfiliacao(Long idCandidato, String motivo)
-        + atualizarStatus(Long idCandidato, String status)
-        + setDataAprovacao(Long idCandidato, LocalDateTime data)
-
-        + getPerfil(Long idCandidato) Perfil
-
-        + gerarRecomendacoes(Long idCandidato, String perfil) List~Recomendacao~
-        + buscarONGsCompatíveis(String perfil) List~ONG~
-        + buscarCampanhasCompatíveis(String perfil) List~Campanha~
-        + salvarRecomendacoes(Long idCandidato, List~Recomendacao~ recomendacoes)
-
-        + gerarContaAcesso(Long idCandidato) ContaAcesso
-        + criarLoginSenha() ContaAcesso
-
-        + enviarEmailCredenciais(Long idCandidato, ContaAcesso conta)
-        + enviarEmailAprovacao(Long idCandidato, List~Recomendacao~ recomendacoes)
-        + enviarEmailRejeicao(Long idCandidato, String motivo)
+   abstract class Controller {
+        + aprovar(idCandidato)
+        + reprovar(idCandidato, motivo)
+        + registrarAceite(idCandidato, boolean)
+        + getCandidato(idCandidato)
     }
 
     class InterfaceSistema {
