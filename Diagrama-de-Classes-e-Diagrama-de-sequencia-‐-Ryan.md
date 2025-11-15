@@ -158,8 +158,8 @@ classDiagram
     Candidato "1" -- "1" FormularioIdentificacao : preenche
     Candidato "1" -- "1" FormularioPerfil : preenche
     
-    %% Relacionamentos com Serviços
-    InterfaceSistema ..> ControllerAfiliação : usa
+    %% Relacionamentos com controller
+    InterfaceSistema ..> ControllerAfiliacao : usa
     ControllerAfiliação ..> Candidato : gerencia
     ControllerAfiliação ..> Perfil : atualiza
     ControllerAfiliação ..> Afiliacao : atualiza status
