@@ -180,7 +180,6 @@ sequenceDiagram
     participant T as Termo
     participant E as Email
     participant A as Afiliacao
-     
 
     Note over V, C: Fluxo Principal - Solicitação de Afiliação
 
@@ -258,8 +257,10 @@ sequenceDiagram
     alt Aceita Termo
         V->>UI: aceitarTermoCompromisso()
         UI->>C: registrarAceite(true)
-        C->>Clist: atualizarStatus("Aguardando Validação")
-        Clist-->>C: ok
+        
+        %% ALTERAÇÃO DE STATUS via Afiliacao
+        C->>A: atualizarStatus(idCandidato, "Aguardando Validação")
+        A-->>C: confirmação
 
         UI->>C: enviarEmailValidacao(email)
         C->>E: gerarTokenValidacao()
@@ -274,16 +275,19 @@ sequenceDiagram
         C->>E: validarToken(token)
         E-->>C: válido
 
-        C->>Clist: atualizarStatus("Aguardando Aprovação")
-        Clist-->>C: confirmação
+        %% AQUI Afiliacao também intervém
+        C->>A: atualizarStatus(idCandidato, "Aguardando Aprovação")
+        A-->>C: confirmação
 
         C-->>V: exibirMensagemSucessoValidacao()
+
     else Não Aceita Termo
         V->>UI: rejeitarTermoCompromisso()
         UI->>C: registrarAceite(false)
 
-        C->>Clist: atualizarStatus("Bloqueado")
-        Clist-->>C: ok
+        %% STATUS BLOQUEADO
+        C->>A: atualizarStatus(idCandidato, "Bloqueado")
+        A-->>C: confirmação
         
         UI-->>V: exibirMensagemEncerramentoProcesso()
         UI-->>V: exibirTelaInicial()
