@@ -454,76 +454,94 @@ classDiagram
 #### diagrama de sequencia
 ```mermaid
 sequenceDiagram
-    actor R as Representante R+S
+    actor Rep as Representante
     participant UI as InterfaceSistema
-    participant CC as CandidatoController
-    participant CA as AfiliacaoController
-    participant CP as PerfilController
-    participant CR as RecomendacaoController
-    participant CL as LoginController
-    participant CN as NotificacaoController
+    participant C as ControllerAfiliacao
+    participant Clist as ListaCandidato
+    participant A as Afiliacao
+    participant Plist as ListaPerfil
+    participant Rec as Recomendacao
+    participant L as Login
+    participant N as Notificacao
+    participant Olist as ListaONGs
+    participant Camp as ListaCampanhas
 
-    Note over R, CN: Fluxo Principal - Aprovação de Afiliação
+    Note over Rep, UI: Fluxo Principal – Aprovação de Afiliação
 
-    R->>UI: buscarCandidatosPendentes()
-    UI->>CC: findCandidatosByStatus("Aguardando aprovação")
-    CC-->>UI: lista~Candidato~
-    UI-->>R: exibe lista candidatos
+    Rep->>UI: buscarCandidatosPendentes()
+    UI->>C: findCandidatosByStatus("Aguardando aprovação")
+    C->>Clist: consultarPorStatus("Aguardando aprovação")
+    Clist-->>C: lista~Candidato~
+    C-->>UI: lista~Candidato~
+    UI-->>Rep: exibe lista candidatos
 
-    R->>UI: selecionarCandidato(idCandidato)
-    UI->>CC: getCandidatoCompleto(idCandidato)
-    CC->>CC: getCandidato(idCandidato)
-    CC->>CP: getPerfil(idCandidato)
-    CC->>CA: getAfiliacao(idCandidato)
-    CC-->>UI: Candidato + Perfil + Afiliacao
-    UI-->>R: exibe informações detalhadas
+    Rep->>UI: selecionarCandidato(idCandidato)
+    UI->>C: getCandidatoCompleto(idCandidato)
+    C->>Clist: getCandidato(idCandidato)
+    Clist-->>C: Candidato
+    C->>Plist: getPerfil(idCandidato)
+    Plist-->>C: Perfil
+    C->>A: getAfiliacao(idCandidato)
+    A-->>C: Afiliacao
+    C-->>UI: Candidato + Perfil + Afiliacao
+    UI-->>Rep: exibir informações detalhadas
 
-    %% MELHORIA 3: Fluxo Alternativo - Candidato Reprovado
     alt Candidato Aprovado
-        R->>UI: solicitarAprovacao(idCandidato)
-        UI->>CA: aprovarAfiliacao(idCandidato)
-        CA->>CA: atualizarStatus("Aprovado")
-        CA->>CA: setDataAprovacao(now())
-        
-        UI->>CP: getPerfil(idCandidato)
-        CP-->>UI: Perfil
-        UI-->>R: exibe perfil, habilidades, interesses
+        Rep->>UI: solicitarAprovacao(idCandidato)
+        UI->>C: aprovarAfiliacao(idCandidato)
+        C->>A: atualizarStatus(idCandidato, "Aprovado")
+        A->>A: setDataAprovacao(now())
+        A-->>C: confirmação
 
-        R->>UI: definirPerfilVoluntario(tipoPerfil)
-        R->>UI: solicitarRecomendacaoONG()
-        
-        UI->>CR: gerarRecomendacoes(idCandidato, perfil)
-        CR->>CR: buscarONGsCompatíveis(perfil)
-        CR->>CR: buscarCampanhasCompatíveis(perfil)
-        CR-->>UI: lista~Recomendacao~
-        UI-->>R: exibe ONGs e campanhas recomendadas
+        UI->>Plist: getPerfil(idCandidato)
+        Plist-->>UI: Perfil
+        UI-->>Rep: exibe perfil e informações
 
-        R->>UI: confirmarRecomendacoes()
-        UI->>CR: salvarRecomendacoes(idCandidato, recomendacoes)
-        
-        UI->>CL: gerarContaAcesso(idCandidato)
-        CL->>CL: criarLoginSenha()
-        CL-->>UI: ContaAcesso
-        
-        UI->>CN: enviarEmailCredenciais(idCandidato, ContaAcesso)
-        UI->>CN: enviarEmailAprovacao(idCandidato, recomendacoes)
-        
-        CN-->>UI: confirmação
-        UI-->>R: "Aprovação realizada com sucesso"
+        Rep->>UI: definirPerfilVoluntario(tipoPerfil)
+        Rep->>UI: solicitarRecomendacaoONG()
+
+        UI->>Rec: gerarRecomendacoes(idCandidato, tipoPerfil)
+        Rec->>Olist: buscarONGsCompatíveis(tipoPerfil)
+        Olist-->>Rec: lista ONGs
+        Rec->>Camp: buscarCampanhasCompatíveis(tipoPerfil)
+        Camp-->>Rec: lista Campanhas
+        Rec-->>UI: lista~Recomendacao~
+        UI-->>Rep: exibe ONGs e campanhas recomendadas
+
+        Rep->>UI: confirmarRecomendacoes()
+        UI->>Rec: salvarRecomendacoes(idCandidato, recomendacoes)
+        Rec-->>UI: confirmação
+
+        UI->>L: gerarContaAcesso(idCandidato)
+        L->>L: criarLoginSenha()
+        L-->>UI: ContaAcesso (associada ao Candidato)
+
+        UI->>N: enviarEmailCredenciais(idCandidato, ContaAcesso)
+        UI->>N: enviarEmailAprovacao(idCandidato, recomendacoes)
+        N-->>UI: confirmação
+
+        A->>N: gerarNotificacao("Afiliação Aprovada")
+        N-->>A: confirmação
+
+        UI-->>Rep: "Aprovação realizada com sucesso"
+
     else Candidato Reprovado
-        R->>UI: solicitarReprovacao(idCandidato)
-        UI->>CA: reprovarAfiliacao(idCandidato)
-        CA->>CA: atualizarStatus("Rejeitado")
-        CA-->>UI: confirmação
+        Rep->>UI: solicitarReprovacao(idCandidato)
+        UI->>C: reprovarAfiliacao(idCandidato)
+        C->>A: atualizarStatus(idCandidato, "Rejeitado")
+        A-->>C: confirmação
         
-        UI-->>R: solicitarMotivoRejeicao()
-        R->>UI: informarMotivoRejeicao(motivo)
-        UI->>CA: registrarMotivoRejeicao(idCandidato, motivo)
-        CA-->>UI: confirmação
+        UI-->>Rep: solicitarMotivoRejeicao()
+        Rep->>UI: informarMotivoRejeicao(motivo)
+        UI->>A: registrarMotivoRejeicao(idCandidato, motivo)
+        A-->>UI: confirmação
         
-        UI->>CN: enviarEmailRejeicao(idCandidato, motivo)
-        CN-->>UI: confirmação
+        UI->>N: enviarEmailRejeicao(idCandidato, motivo)
+        N-->>UI: confirmação
+
+        A->>N: gerarNotificacao("Afiliação Rejeitada")
+        N-->>A: confirmação
         
-        UI-->>R: exibirMensagemRejeicaoSucesso()
+        UI-->>Rep: exibirMensagemRejeicaoSucesso()
     end
 ```
