@@ -120,33 +120,16 @@ classDiagram
     }
 
     %% Classes de Serviço para UC002
-    class ServicoCandidato {
-        + buscarPorEmailCPF(String email, String cpfOuCnpj) Candidato
-        + criarCandidato(Candidato candidato) boolean
-        + atualizarCandidato(Candidato candidato) boolean
-        + validarEmailExistente(String email) boolean
-    }
-
-    class ServicoValidacao {
-        + validarFormularioIdentificacao(FormularioIdentificacao form) boolean
-        + validarFormularioPerfil(FormularioPerfil form) boolean
-        + validarCertidoes(List~Certidao~ certidoes) boolean
-    }
-
-    class ServicoTermo {
+    class ControllerAfiliação {
+        + verificarEmailCPF(String email, String cpfOuCnpj) Candidato
+        + processarFormularioIdentificacao(FormularioIdentificacao form) Candidato
+        + processarFormularioPerfil(FormularioPerfil form) Perfil
         + obterTermoCompromisso() TermoCompromisso
         + registrarAceite(Long idCandidato, boolean aceite) boolean
-    }
-
-    class ServicoEmail {
-        + enviarEmailValidacao(String email, String token) boolean
-        + validarToken(String token) boolean
-    }
-
-    class ServicoAfiliacao {
+        + validarEmail(String token) boolean
         + atualizarStatus(Long idCandidato, String status) boolean
-        + obterStatus(Long idCandidato) String
     }
+
 
     class InterfaceSistema {
         + exibirFormularioInicial()
@@ -176,12 +159,12 @@ classDiagram
     Candidato "1" -- "1" FormularioPerfil : preenche
     
     %% Relacionamentos com Serviços
-    InterfaceSistema ..> ServicoCandidato : usa
-    InterfaceSistema ..> ServicoValidacao : usa
-    InterfaceSistema ..> ServicoTermo : usa
-    InterfaceSistema ..> ServicoEmail : usa
-    InterfaceSistema ..> ServicoAfiliacao : usa
-    ServicoEmail ..> EmailValidacao : gerencia
+    InterfaceSistema ..> ControllerAfiliação : usa
+    ControllerAfiliação ..> Candidato : gerencia
+    ControllerAfiliação ..> Perfil : atualiza
+    ControllerAfiliação ..> Afiliacao : atualiza status
+    ControllerAfiliação ..> TermoCompromisso : carrega
+    ControllerAfiliação ..> EmailValidacao : valida
 ```
 
 
@@ -191,95 +174,91 @@ classDiagram
 sequenceDiagram
     actor V as Voluntário
     participant UI as InterfaceSistema
-    participant SC as ServicoCandidato
-    participant SV as ServicoValidacao
-    participant ST as ServicoTermo
-    participant SE as ServicoEmail
-    participant SA as ServicoAfiliacao
+    participant C as ControllerAfiliação
 
-    Note over V, SA: Fluxo Principal - Solicitação de Afiliação
+    Note over V, C: Fluxo Principal - Solicitação de Afiliação
 
     V->>UI: acessarPaginaAfiliação()
     UI-->>V: exibirFormularioInicial()
 
     V->>UI: informarEmailCPF(email, cpfOuCnpj)
-    UI->>SC: buscarPorEmailCPF(email, cpfOuCnpj)
+    UI->>C: buscarPorEmailCPF(email, cpfOuCnpj)
     alt Email/CPF já existe
-        SC-->>UI: Candidato existente
+        C-->>UI: Candidato existente
         UI-->>V: exibirMensagemErro("Já existe cadastro")
     else Email/CPF não existe
-        SC-->>UI: null
+        C-->>UI: null
         UI-->>V: exibirFormularioIdentificacao()
     end
 
     V->>UI: preencherFormularioIdentificacao(dados)
-    UI->>SV: validarFormularioIdentificacao(dados)
+    UI->>C: validarFormularioIdentificacao(dados)
     alt Dados inválidos
-        SV-->>UI: false com lista de erros
+        C-->>UI: false com erros
         UI-->>V: exibirErrosFormulario(erros)
     else Dados válidos
-        SV-->>UI: true
-        UI->>SC: criarCandidato(dados)
-        SC-->>UI: confirmação
-        
-        %% MELHORIA 1: Fluxo Alternativo - Candidato é CNPJ
+        C-->>UI: true
+        UI->>C: criarCandidato(dados)
+        C-->>UI: confirmação
+
+        %% FLUXO ALTERNATIVO - Candidato é CNPJ
         alt Candidato é CNPJ
             UI-->>V: exibirTelaCertidoesRepresentante()
             V->>UI: anexarCertidoes(certidoes)
             V->>UI: preencherDadosRepresentante(dadosRepresentante)
-            UI->>SV: validarCertidoes(certidoes)
-            UI->>SV: validarDadosRepresentante(dadosRepresentante)
-            SV-->>UI: true
-            UI->>SC: atualizarCandidatoComCertidoes(certidoes, dadosRepresentante)
-            SC-->>UI: confirmação
+            UI->>C: validarCertidoes(certidoes)
+            UI->>C: validarDadosRepresentante(dadosRepresentante)
+            C-->>UI: true
+            UI->>C: atualizarCandidatoComCertidoes(certidoes, dadosRepresentante)
+            C-->>UI: confirmação
         end
         
         UI-->>V: exibirFormularioPerfil()
     end
 
     V->>UI: preencherFormularioPerfil(habilidades, interesses)
-    UI->>SV: validarFormularioPerfil(dados)
+    UI->>C: validarFormularioPerfil(dados)
     alt Dados inválidos
-        SV-->>UI: false com lista de erros
+        C-->>UI: false com erros
         UI-->>V: exibirErrosFormulario(erros)
     else Dados válidos
-        SV-->>UI: true
-        UI->>SC: atualizarCandidato(perfil)
-        SC-->>UI: confirmação
-        UI->>ST: obterTermoCompromisso()
-        ST-->>UI: TermoCompromisso
+        C-->>UI: true
+        UI->>C: atualizarCandidato(perfil)
+        C-->>UI: confirmação
+        UI->>C: obterTermoCompromisso()
+        C-->>UI: TermoCompromisso
         UI-->>V: exibirTermoCompromisso(termo)
     end
 
-    %% MELHORIA 2: Fluxo Alternativo - Não Aceite das Diretrizes
+    %% FLUXO ALTERNATIVO - Não Aceita o Termo
     alt Aceita Termo
         V->>UI: aceitarTermoCompromisso()
-        UI->>ST: registrarAceite(idCandidato, true)
-        ST-->>UI: confirmação
+        UI->>C: registrarAceite(idCandidato, true)
+        C-->>UI: confirmação
         
-        UI->>SA: atualizarStatus(idCandidato, "Aguardando Validação")
-        SA-->>UI: confirmação
+        UI->>C: atualizarStatus(idCandidato, "Aguardando Validação")
+        C-->>UI: confirmação
         
-        UI->>SE: enviarEmailValidacao(email)
-        SE->>SE: gerarTokenValidacao()
-        SE-->>UI: confirmação
+        UI->>C: enviarEmailValidacao(email)
+        C->>C: gerarTokenValidacao()
+        C-->>UI: confirmação
         
         UI-->>V: exibirMensagemValidacaoEmail()
 
-        Note over V, SA: Fluxo de Validação de Email
-        V->>SE: clicarLinkValidacao(token)
-        SE->>SE: validarToken(token)
-        SE-->>SE: token válido
-        SE->>SA: atualizarStatus(idCandidato, "Aguardando Aprovação")
-        SA-->>SE: confirmação
-        SE-->>V: exibirMensagemSucessoValidacao()
+        Note over V, C: Fluxo de Validação de Email
+        V->>C: clicarLinkValidacao(token)
+        C->>C: validarToken(token)
+        C-->>C: token válido
+        C->>C: atualizarStatus(idCandidato, "Aguardando Aprovação")
+        C-->>V: exibirMensagemSucessoValidacao()
+
     else Não Aceita Termo
         V->>UI: rejeitarTermoCompromisso()
-        UI->>ST: registrarAceite(idCandidato, false)
-        ST-->>UI: confirmação
+        UI->>C: registrarAceite(idCandidato, false)
+        C-->>UI: confirmação
         
-        UI->>SA: atualizarStatus(idCandidato, "Bloqueado")
-        SA-->>UI: confirmação
+        UI->>C: atualizarStatus(idCandidato, "Bloqueado")
+        C-->>UI: confirmação
         
         UI-->>V: exibirMensagemEncerramentoProcesso()
         UI-->>V: exibirTelaInicial()
@@ -383,38 +362,27 @@ classDiagram
         - LocalDateTime dataRecomendacao
     }
 
-    %% Classes de Serviço (adicionadas para complementar)
-    class ServicoCandidato {
+   class ControllerAfiliação {
         + findCandidatosByStatus(String status) List~Candidato~
         + getCandidatoCompleto(Long id) Candidato
         + getCandidato(Long id) Candidato
-    }
-
-    class ServicoAfiliacao {
+        
         + getAfiliacao(Long idCandidato) Afiliacao
         + aprovarAfiliacao(Long idCandidato)
         + reprovarAfiliacao(Long idCandidato, String motivo)
         + atualizarStatus(Long idCandidato, String status)
         + setDataAprovacao(Long idCandidato, LocalDateTime data)
-    }
 
-    class ServicoPerfil {
         + getPerfil(Long idCandidato) Perfil
-    }
 
-    class ServicoRecomendacao {
         + gerarRecomendacoes(Long idCandidato, String perfil) List~Recomendacao~
         + buscarONGsCompatíveis(String perfil) List~ONG~
         + buscarCampanhasCompatíveis(String perfil) List~Campanha~
         + salvarRecomendacoes(Long idCandidato, List~Recomendacao~ recomendacoes)
-    }
 
-    class ServicoLogin {
         + gerarContaAcesso(Long idCandidato) ContaAcesso
         + criarLoginSenha() ContaAcesso
-    }
 
-    class ServicoNotificacao {
         + enviarEmailCredenciais(Long idCandidato, ContaAcesso conta)
         + enviarEmailAprovacao(Long idCandidato, List~Recomendacao~ recomendacoes)
         + enviarEmailRejeicao(Long idCandidato, String motivo)
@@ -450,13 +418,8 @@ classDiagram
     Recomendacao "1" -- "*" ONG : sugere
     Afiliacao "1" -- "*" Notificacao : gera
 
-    %% Relacionamentos com Serviços
-    InterfaceSistema ..> ServicoCandidato : usa
-    InterfaceSistema ..> ServicoAfiliacao : usa
-    InterfaceSistema ..> ServicoPerfil : usa
-    InterfaceSistema ..> ServicoRecomendacao : usa
-    InterfaceSistema ..> ServicoLogin : usa
-    InterfaceSistema ..> ServicoNotificacao : usa
+    %% RELACIONAMENTO INTERFACE → CONTROLLER
+    InterfaceSistema ..> ControllerAfiliação : usa
 ```
 
 #### diagrama de sequencia
@@ -464,73 +427,73 @@ classDiagram
 sequenceDiagram
     actor R as Representante R+S
     participant UI as InterfaceSistema
-    participant SC as ServicoCandidato
-    participant SA as ServicoAfiliacao
-    participant SP as ServicoPerfil
-    participant SR as ServicoRecomendacao
-    participant SL as ServicoLogin
-    participant SN as ServicoNotificacao
+    participant CC as CandidatoController
+    participant CA as AfiliacaoController
+    participant CP as PerfilController
+    participant CR as RecomendacaoController
+    participant CL as LoginController
+    participant CN as NotificacaoController
 
-    Note over R, SN: Fluxo Principal - Aprovação de Afiliação
+    Note over R, CN: Fluxo Principal - Aprovação de Afiliação
 
     R->>UI: buscarCandidatosPendentes()
-    UI->>SC: findCandidatosByStatus("Aguardando aprovação")
-    SC-->>UI: lista~Candidato~
+    UI->>CC: findCandidatosByStatus("Aguardando aprovação")
+    CC-->>UI: lista~Candidato~
     UI-->>R: exibe lista candidatos
 
     R->>UI: selecionarCandidato(idCandidato)
-    UI->>SC: getCandidatoCompleto(idCandidato)
-    SC->>SC: getCandidato(idCandidato)
-    SC->>SP: getPerfil(idCandidato)
-    SC->>SA: getAfiliacao(idCandidato)
-    SC-->>UI: Candidato + Perfil + Afiliacao
+    UI->>CC: getCandidatoCompleto(idCandidato)
+    CC->>CC: getCandidato(idCandidato)
+    CC->>CP: getPerfil(idCandidato)
+    CC->>CA: getAfiliacao(idCandidato)
+    CC-->>UI: Candidato + Perfil + Afiliacao
     UI-->>R: exibe informações detalhadas
 
     %% MELHORIA 3: Fluxo Alternativo - Candidato Reprovado
     alt Candidato Aprovado
         R->>UI: solicitarAprovacao(idCandidato)
-        UI->>SA: aprovarAfiliacao(idCandidato)
-        SA->>SA: atualizarStatus("Aprovado")
-        SA->>SA: setDataAprovacao(now())
+        UI->>CA: aprovarAfiliacao(idCandidato)
+        CA->>CA: atualizarStatus("Aprovado")
+        CA->>CA: setDataAprovacao(now())
         
-        UI->>SP: getPerfil(idCandidato)
-        SP-->>UI: Perfil
+        UI->>CP: getPerfil(idCandidato)
+        CP-->>UI: Perfil
         UI-->>R: exibe perfil, habilidades, interesses
 
         R->>UI: definirPerfilVoluntario(tipoPerfil)
         R->>UI: solicitarRecomendacaoONG()
         
-        UI->>SR: gerarRecomendacoes(idCandidato, perfil)
-        SR->>SR: buscarONGsCompatíveis(perfil)
-        SR->>SR: buscarCampanhasCompatíveis(perfil)
-        SR-->>UI: lista~Recomendacao~
+        UI->>CR: gerarRecomendacoes(idCandidato, perfil)
+        CR->>CR: buscarONGsCompatíveis(perfil)
+        CR->>CR: buscarCampanhasCompatíveis(perfil)
+        CR-->>UI: lista~Recomendacao~
         UI-->>R: exibe ONGs e campanhas recomendadas
 
         R->>UI: confirmarRecomendacoes()
-        UI->>SR: salvarRecomendacoes(idCandidato, recomendacoes)
+        UI->>CR: salvarRecomendacoes(idCandidato, recomendacoes)
         
-        UI->>SL: gerarContaAcesso(idCandidato)
-        SL->>SL: criarLoginSenha()
-        SL-->>UI: ContaAcesso
+        UI->>CL: gerarContaAcesso(idCandidato)
+        CL->>CL: criarLoginSenha()
+        CL-->>UI: ContaAcesso
         
-        UI->>SN: enviarEmailCredenciais(idCandidato, ContaAcesso)
-        UI->>SN: enviarEmailAprovacao(idCandidato, recomendacoes)
+        UI->>CN: enviarEmailCredenciais(idCandidato, ContaAcesso)
+        UI->>CN: enviarEmailAprovacao(idCandidato, recomendacoes)
         
-        SN-->>UI: confirmação
+        CN-->>UI: confirmação
         UI-->>R: "Aprovação realizada com sucesso"
     else Candidato Reprovado
         R->>UI: solicitarReprovacao(idCandidato)
-        UI->>SA: reprovarAfiliacao(idCandidato)
-        SA->>SA: atualizarStatus("Rejeitado")
-        SA-->>UI: confirmação
+        UI->>CA: reprovarAfiliacao(idCandidato)
+        CA->>CA: atualizarStatus("Rejeitado")
+        CA-->>UI: confirmação
         
         UI-->>R: solicitarMotivoRejeicao()
         R->>UI: informarMotivoRejeicao(motivo)
-        UI->>SA: registrarMotivoRejeicao(idCandidato, motivo)
-        SA-->>UI: confirmação
+        UI->>CA: registrarMotivoRejeicao(idCandidato, motivo)
+        CA-->>UI: confirmação
         
-        UI->>SN: enviarEmailRejeicao(idCandidato, motivo)
-        SN-->>UI: confirmação
+        UI->>CN: enviarEmailRejeicao(idCandidato, motivo)
+        CN-->>UI: confirmação
         
         UI-->>R: exibirMensagemRejeicaoSucesso()
     end
