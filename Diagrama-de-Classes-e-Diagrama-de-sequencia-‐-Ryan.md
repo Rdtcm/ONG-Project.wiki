@@ -11,19 +11,13 @@ Nesta entrega o foco foi desenvolver o diagrama de classes de projeto e o diagra
 
 ### Evolução do Diagrama de Classes:
 - **Entrega Inicial**: Apenas classes de domínio (Candidato, Voluntario, ONG...)
-- **Entrega Atual**: Adicionei classes de serviço para separar melhor as responsabilidades de cada classe
+- **Entrega Atual**: Adicionei classes de ```controller``` para separar melhor as responsabilidades de cada classe, classes ```Services``` para realizar as validações, classes ```Repository``` para persistencia e ```Boundary``` interface, responsavel pela interacao usuario -> sistema.
 
 ### Justificativa das Classes de Serviço:
 - **Atendimento às Regras de Negócio**: RN1-RN5 exigem validações que sao complexas
 - **Separação de Responsabilidades**: Cada serviço tem uma responsabilidade única
 - **Manutenção**: Facilita futuras alterações e testes
 - **Coesão**: Classes focadas em propósitos específicos. Facil de visualizar o que cada classe faz
-
-### Classes de Serviço Adicionadas:
-- `ServicoValidacao` → Validações de formulários e certificados
-- `ServicoEmail` → Gerenciamento de emails e tokens
-- `ServicoAfiliacao` → Controle de status e aprovações
-- `ServicoRecomendacao` → Algoritmos de matching ONG-Voluntário
 
 
 
