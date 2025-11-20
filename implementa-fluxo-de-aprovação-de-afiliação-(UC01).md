@@ -88,11 +88,11 @@
 
 ## 9. Aguardando aprovar
 
-<img width="1920" height="1005" alt="image" src="https://github.com/user-attachments/assets/9aab45aa-f04a-48a3-9a97-5e38e9adf381" />
+![Landing Page](https://raw.githubusercontent.com/Rdtcm/ONG-Project/main/docs/images/aguardando-aprovacao.png)
 
 ---
 
-## 9. Login
+## 10. Login
 
 ![Login](https://raw.githubusercontent.com/Rdtcm/ONG-Project/main/docs/images/login.png)
 
@@ -102,7 +102,7 @@
 
 ---
 
-## 10. Cadastro de Senha
+## 11. Cadastro de Senha
 
 ![Cadastro de Senha](https://raw.githubusercontent.com/Rdtcm/ONG-Project/main/docs/images/cadastro-senha.png)
 
@@ -112,7 +112,7 @@
 
 ---
 
-## 11. Modal “Esqueci a senha”
+## 12. Modal “Esqueci a senha”
 
 ![Cadastro de Senha](https://raw.githubusercontent.com/Rdtcm/ONG-Project/main/docs/images/recuperar-senha.png)
 
@@ -121,7 +121,7 @@
 
 ---
 
-## 12. Fluxo Resumido
+## 13. Fluxo Resumido
 
 1. **Landing (`/`)** → Solicitar Afiliação.  
 2. **Seleção PF/PJ (`/afiliacao/inicio`)** → Verifica duplicidade.  
