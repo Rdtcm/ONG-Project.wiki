@@ -1,7 +1,5 @@
 # Rede Mais Social – Guia Visual e Fluxo de Uso
 
-Este documento serve como roteiro para a Wiki do projeto, detalhando **cada tela do fluxo de afiliação** e como ela se conecta à especificação oficial (`Projeto_-_Especificacao_de_Requisitos_de_Software.pdf`). Substitua os caminhos de imagens (`docs/images/...`) pelos arquivos finais antes de publicar.
-
 > 💡 **Referência principal:** Especificação de Requisitos de Software – UC002 Solicita Afiliação (versão 1.0).  
 > Cada seção abaixo menciona explicitamente o passo do fluxo principal ou regras RN1–RN5.
 
@@ -132,4 +130,58 @@ Este documento serve como roteiro para a Wiki do projeto, detalhando **cada tela
 7. **Login / Cadastro de senha** controlam quem pode iniciar o fluxo novamente.
 
 ---
+
+## Tabelas do banco de dados Rede + Social
+
+```markdown
+ryan@Debian:~$ mysql -u root -p
+Enter password: 
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 80
+Server version: 8.0.44 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2025, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> use rede_mais_social;
+Reading table information for completion of table and column names
+You can turn off this feature to get a quicker startup with -A
+
+Database changed
+mysql> show tables;
++----------------------------+
+| Tables_in_rede_mais_social |
++----------------------------+
+| afiliacao                  |
+| afiliacoes                 |
+| candidato                  |
+| candidatos                 |
+| certidao                   |
+| certidoes                  |
+| conta_acesso               |
+| email_validacao            |
+| email_validacoes           |
+| habilidade                 |
+| interesse                  |
+| ong                        |
+| perfil                     |
+| perfil_habilidade          |
+| perfil_habilidades         |
+| perfil_interesse           |
+| perfil_interesses          |
+| perfis                     |
+| termo_compromisso          |
+| termos_compromisso         |
+| voluntario_pf              |
+| voluntario_pj              |
++----------------------------+
+22 rows in set (0.00 sec)
+
+mysql> 
+```
 
