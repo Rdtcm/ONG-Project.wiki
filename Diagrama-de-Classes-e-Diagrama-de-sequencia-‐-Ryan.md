@@ -4,7 +4,7 @@ Nesta entrega o foco foi desenvolver o diagrama de classes de projeto e o diagra
 
 
 ## 📘 OBSERVAÇÕES DE DESIGN:
-- Autor: Ryan Ledo
+- Autor: Ryan Ledo e Derick Santana
 - Curso: Ciência da Computação
 
 
@@ -24,7 +24,7 @@ Nesta entrega o foco foi desenvolver o diagrama de classes de projeto e o diagra
 # ⚙️ UC002 - Solicita Afiliação
 
 
-**Autor:** Ryan Ledo
+**Autor:** Ryan Ledo e Derick Santana 
 
 #### diagrama de classes
 ```mermaid
@@ -320,7 +320,7 @@ sequenceDiagram
 
 # ⚙️ UC003 - Aprova Afiliação
 
-**Autor:** Ryan Ledo
+**Autor:** Ryan Ledo e Derick Santana 
 
 #### diagrama de classes
 ```mermaid
