@@ -191,5 +191,5 @@ mysql> show tables;
 mysql> 
 ```
 # Link para o vídeo
-> https://youtu.be/8lW4ZurS_0Q?si=Uc1TxDmAAJnYJjv4
+> Vído no YouTube: https://youtu.be/8lW4ZurS_0Q?si=Uc1TxDmAAJnYJjv4
 
