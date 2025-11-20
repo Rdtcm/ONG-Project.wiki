@@ -86,6 +86,12 @@
 
 ---
 
+## 9. Aguardando aprovar
+
+<img width="1920" height="1005" alt="image" src="https://github.com/user-attachments/assets/9aab45aa-f04a-48a3-9a97-5e38e9adf381" />
+
+---
+
 ## 9. Login
 
 ![Login](https://raw.githubusercontent.com/Rdtcm/ONG-Project/main/docs/images/login.png)
