@@ -17,7 +17,8 @@
 
 ## 2. Seleção PF x PJ
 
-![Seleção de Tipo](https://raw.githubusercontent.com/Rdtcm/ONG-Project/main/docs/images/selecionar-tipo.png)
+<img alt="selecionar-tipo" src="https://github.com/user-attachments/assets/16f3d387-8703-4dd3-a53a-97190e50e232" style="max-width: 800px; height: auto;"/>
+
 
 - **URL:** `/afiliacao/inicio`
 - **Descrição:** modal pergunta se o solicitante é Pessoa Física ou Pessoa Jurídica antes de preencher e-mail + CPF/CNPJ.
@@ -28,6 +29,7 @@
 ## 3. Identificação – Pessoa Física
 
 ![Identificação PF](https://raw.githubusercontent.com/Rdtcm/ONG-Project/main/docs/images/identificacao-pf.png)
+<img alt="identificacao-pf" src="https://github.com/user-attachments/assets/8a0ba259-428d-4a6d-9ab4-b18c44e2fb45" style="max-width: 800px; height: auto;"/>
 
 - **URL:** `/afiliacao/iniciar` (após seleção PF)
 - **Campos:** Nome, CPF (readonly), sexo, data de nascimento, nacionalidade, endereço residencial, profissão.
@@ -38,6 +40,7 @@
 ## 4. Identificação – Pessoa Jurídica
 
 ![Identificação PJ](https://raw.githubusercontent.com/Rdtcm/ONG-Project/main/docs/images/identificacao-pj.png)
+<img alt="identificacao-pj" src="https://github.com/user-attachments/assets/7f772108-4556-4152-9982-94b9dfbfcc1a" style="max-width: 800px; height: auto;"/>
 
 - **URL:** `/afiliacao/iniciar` (após seleção PJ)
 - **Campos:** CNPJ, razão social, endereço comercial e representante legal.
@@ -48,6 +51,7 @@
 ## 5. Certidões Obrigatórias (PJ)
 
 ![Certidões](https://raw.githubusercontent.com/Rdtcm/ONG-Project/main/docs/images/certidoes.png)
+<img alt="certidoes" src="https://github.com/user-attachments/assets/5854c310-926c-4a13-bdcc-51e9f6ac40a3" style="max-width: 800px; height: auto;"/>
 
 - **URL:** `/afiliacao/certidoes`
 - **Função:** permite adicionar múltiplas certidões (tipo, número, emissão, validade, arquivo). Há botão “+ Adicionar certidão”.
@@ -58,6 +62,7 @@
 ## 6. Perfil, Habilidades e Interesses
 
 ![Perfil](https://raw.githubusercontent.com/Rdtcm/ONG-Project/main/docs/images/perfil.png)
+<img alt="perfil" src="https://github.com/user-attachments/assets/bc8f1cfa-44c6-43cc-8121-0e19142757f7" style="max-width: 800px; height: auto;"/>
 
 - **URL:** `/afiliacao/identificacao` (etapa “perfil”)
 - **Campos:** habilidades, interesses (ambos separados por vírgula) e tipo de perfil (mentor, voluntário, parceiro).
@@ -66,8 +71,9 @@
 ---
 
 ## 7. Termo de Compromisso
+<img alt="termo" src="https://github.com/user-attachments/assets/dfabaaba-5c48-4a55-8cf4-135d557d2233" style="max-width: 800px; height: auto;"/>
 
-![Termo](https://raw.githubusercontent.com/Rdtcm/ONG-Project/main/docs/images/termo.png)
+
 
 - **URL:** `/afiliacao/perfil` (submissão direciona para termo)
 - **Ações:** aceitar ou rejeitar o termo vigente (v.1.0).
@@ -79,6 +85,7 @@
 ## 8. Validação de E-mail
 
 ![Validação de E-mail](https://raw.githubusercontent.com/Rdtcm/ONG-Project/main/docs/images/validar-email.png)
+<img alt="validar-email" src="https://github.com/user-attachments/assets/ae19e8dc-b7a8-4816-ab03-a213f06b1dfd" style="max-width: 800px; height: auto;"/>
 
 - **URL:** `/afiliacao/termo`
 - **Conteúdo:** token temporário (gerado por `EmailValidacao`) e campo para colar o código recebido.
@@ -89,6 +96,7 @@
 ## 9. Aguardando aprovar
 
 ![Landing Page](https://raw.githubusercontent.com/Rdtcm/ONG-Project/main/docs/images/aguardando-aprovacao.png)
+<img alt="aguardando-aprovacao" src="https://github.com/user-attachments/assets/1b8806db-a598-4ba3-a1be-2e0ff2cd913c" style="max-width: 800px; height: auto;"/>
 
 ---
 
